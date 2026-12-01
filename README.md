@@ -35,9 +35,49 @@ A standalone **Model Context Protocol (MCP) server** that exposes an Obsidian va
 }
 ```
 
+## Configuration
+
+| Option | Env var | Meaning |
+|---|---|---|
+| `--vault <path>`, `-v` | `OBSIDIAN_VAULT_PATH` | Vault root (required). Validated at startup: must contain a `.obsidian/` folder. |
+| `--allow-config` | `OBSIDIAN_ALLOW_CONFIG=1` | Permit access to `.obsidian/` (blocked by default). |
+
+All tool paths are vault-relative; a path-traversal guard keeps every operation inside the vault root.
+
+## Development
+
+Requires Node 20+.
+
+```bash
+npm install        # install dependencies
+npm run build      # compile TypeScript to dist/
+npm test           # run the 49-test suite (unit + MCP integration over in-memory transport)
+npm run inspector  # open the MCP Inspector UI against dist/index.js
+```
+
+Headless smoke test with the MCP Inspector CLI:
+
+```bash
+npx -y @modelcontextprotocol/inspector --cli node dist/index.js --vault /path/to/vault --method tools/list
+```
+
+> Note: the Inspector CLI passes `--tool-arg` values as raw strings, so array/object arguments (e.g. `edit_note`'s `edits`) are rejected by schema validation there — use the Inspector UI, or point an MCP client at the server, to exercise those.
+
 ## Status
 
-🚧 **Under construction.** This repo is being built out from a spec. See [Releases](../../releases) for usable versions once v1 lands.
+✅ **v1 built and smoke-tested** — all 8 tools from the spec implemented, 49 tests passing, verified end-to-end with the MCP Inspector. Not yet published to npm; install directly from this repo:
+
+```json
+{
+  "mcpServers": {
+    "obsidian": {
+      "command": "npx",
+      "args": ["-y", "github:davidcastaneda838/obsidian-local-mcp"],
+      "env": { "OBSIDIAN_VAULT_PATH": "C:\\path\\to\\MyVault" }
+    }
+  }
+}
+```
 
 ## License
 
