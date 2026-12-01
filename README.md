@@ -65,19 +65,22 @@ npx -y @modelcontextprotocol/inspector --cli node dist/index.js --vault /path/to
 
 ## Status
 
-✅ **v1 built and smoke-tested** — all 8 tools from the spec implemented, 49 tests passing, verified end-to-end with the MCP Inspector. Not yet published to npm; install directly from this repo:
+✅ **v1 built and smoke-tested** — all 8 tools from the spec implemented, 49 tests passing, verified end-to-end with the MCP Inspector.
+
+Not yet published to npm — install directly from this repo (works on Windows, macOS, and Linux with Node 20+):
 
 ```json
 {
   "mcpServers": {
     "obsidian": {
       "command": "npx",
-      "args": ["-y", "github:davidcastaneda838/obsidian-local-mcp"],
-      "env": { "OBSIDIAN_VAULT_PATH": "C:\\path\\to\\MyVault" }
+      "args": ["-y", "github:davidcastaneda838/obsidian-local-mcp", "--vault", "C:\\path\\to\\MyVault"]
     }
   }
 }
 ```
+
+> Tip: macOS/Linux users usually have `node` on PATH and can use `"command": "node"`, `"args": ["obsidian-local-mcp", "--vault", "/Users/me/MyVault"]` after a global install. Windows GUI clients that don't inherit your PATH should use the absolute path to `node.exe` and the installed package's `dist/index.js`.
 
 ## License
 
