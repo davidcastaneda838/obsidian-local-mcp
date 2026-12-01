@@ -1,0 +1,44 @@
+# obsidian-local-mcp
+
+A standalone **Model Context Protocol (MCP) server** that exposes an Obsidian vault as tools to any MCP-capable agent (Claude Desktop, OpenCode, etc.) — enabling read / write / search / organize operations on vault notes **without requiring Obsidian to be running**.
+
+## Design principles
+
+- **Local stdio MCP server** — no HTTP, no API keys. Launched as a subprocess by the MCP client.
+- **File-based by design** — operates directly on the vault's Markdown files, not through the Obsidian app.
+- **Safe** — all operations are restricted to paths inside the vault root (path-traversal guard). The `.obsidian/` config folder is never touched unless explicitly allowed.
+
+## Tools (planned v1)
+
+| Tool | Purpose |
+|---|---|
+| `list_notes` | Recursive listing of `.md` files, excluding `.obsidian/` |
+| `read_note` | Return full note content (UTF-8) |
+| `search_notes` | Regex/literal grep over vault content, filenames, or tags |
+| `create_note` | Create note, auto-creating parent folders; refuses to overwrite unless allowed |
+| `edit_note` | Exact string replacements (old/new pairs) |
+| `move_note` | Move a note, optionally rewriting `[[wikilinks]]` across the vault |
+| `delete_note` | Soft-delete into a vault-local `.trash/` folder |
+| `manage_frontmatter` | Parse/modify YAML frontmatter while preserving the body |
+
+## Install (after first publish)
+
+```json
+{
+  "mcpServers": {
+    "obsidian": {
+      "command": "npx",
+      "args": ["-y", "obsidian-local-mcp"],
+      "env": { "OBSIDIAN_VAULT_PATH": "C:\\path\\to\\MyVault" }
+    }
+  }
+}
+```
+
+## Status
+
+🚧 **Under construction.** This repo is being built out from a spec. See [Releases](../../releases) for usable versions once v1 lands.
+
+## License
+
+MIT
