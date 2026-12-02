@@ -21,7 +21,7 @@ A standalone **Model Context Protocol (MCP) server** that exposes an Obsidian va
 | `delete_note` | Soft-delete into a vault-local `.trash/` folder |
 | `manage_frontmatter` | Parse/modify YAML frontmatter while preserving the body |
 
-## Install (after first publish)
+## Install
 
 ```json
 {
@@ -67,20 +67,20 @@ npx -y @modelcontextprotocol/inspector --cli node dist/index.js --vault /path/to
 
 ✅ **v1 built and smoke-tested** — all 8 tools from the spec implemented, 49 tests passing, verified end-to-end with the MCP Inspector.
 
-Not yet published to npm — install directly from this repo (works on Windows, macOS, and Linux with Node 20+):
+Install from npm (works on Windows, macOS, and Linux with Node 20+):
 
 ```json
 {
   "mcpServers": {
     "obsidian": {
       "command": "npx",
-      "args": ["-y", "github:davidcastaneda838/obsidian-local-mcp", "--vault", "C:\\path\\to\\MyVault"]
+      "args": ["-y", "obsidian-local-mcp", "--vault", "C:\\path\\to\\MyVault"]
     }
   }
 }
 ```
 
-> Tip: macOS/Linux users usually have `node` on PATH and can use `"command": "node"`, `"args": ["obsidian-local-mcp", "--vault", "/Users/me/MyVault"]` after a global install. Windows GUI clients that don't inherit your PATH should use the absolute path to `node.exe` and the installed package's `dist/index.js`.
+> Prefer installing from source? `npx -y github:davidcastaneda838/obsidian-local-mcp --vault <path>` works too. macOS/Linux users usually have `node` on PATH and can use `"command": "node"`, `"args": ["obsidian-local-mcp", "--vault", "/Users/me/MyVault"]` after a global install. Windows GUI clients that don't inherit your PATH should use the absolute path to `node.exe` and the installed package's `dist/index.js`.
 
 ## License
 
